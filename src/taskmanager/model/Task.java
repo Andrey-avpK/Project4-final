@@ -1,16 +1,24 @@
+package taskmanager;
+
 import java.util.Objects;
 
 public class Task {
-
     protected String name;
     protected String description;
     protected int id;
     protected Status status;
 
-    public Task (String name, String description, Status status) {
+    // Конструктор с ID
+    public Task(String name, String description, int id, Status status) {
         this.name = name;
         this.description = description;
+        this.id = id;
         this.status = status;
+    }
+
+
+    public Task(String name, String description, Status status) {
+        this(name, description, 0, status); // ID = 0
     }
 
     public String getName() {
@@ -48,7 +56,7 @@ public class Task {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if ( o == null || getClass() != o.getClass()) return false;
+        if (o == null || getClass() != o.getClass()) return false;
         Task task = (Task) o;
         return id == task.id;
     }
@@ -60,7 +68,7 @@ public class Task {
 
     @Override
     public String toString() {
-        return "Task{" +
+        return "Tasks.ru.itpark.test.taskmanager.Task{" +
                 "name='" + name + '\'' +
                 ", description='" + description + '\'' +
                 ", id=" + id +
