@@ -1,5 +1,6 @@
-package taskmanager;
+package taskmanager.manager;
 
+import taskmanager.manager.HistoryManager;
 import taskmanager.model.Epic;
 import taskmanager.model.Status;
 import taskmanager.model.Subtask;
@@ -52,6 +53,7 @@ public class InMemoryTaskManager implements TaskManager {
     @Override
     public void removeTask(int id) {
         tasks.remove(id);
+        historyManager.remove(id);
     }
 
     @Override
@@ -92,7 +94,9 @@ public class InMemoryTaskManager implements TaskManager {
         if (epic != null) {
             for (int subtaskId : epic.getSubtaskIds()) {
                 subtasks.remove(subtaskId);
+                historyManager.remove(subtaskId); // ДОБАВЬТЕ ЭТУ СТРОКУ
             }
+            historyManager.remove(id); // ДОБАВЬТЕ ЭТУ СТРОКУ
         }
     }
 
@@ -165,11 +169,14 @@ public class InMemoryTaskManager implements TaskManager {
     @Override
     public void removeSubtask(int id) {
         Subtask subtask = subtasks.remove(id);
-        if (subtask != null && subtask.getEpicId() != 0) {
-            Epic epic = epics.get(subtask.getEpicId());
-            if (epic != null) {
-                epic.removeSubtaskId(id);
-                updateEpicStatus(epic.getId());
+        if (subtask != null) {
+            historyManager.remove(id); // ДОБАВЬТЕ ЭТУ СТРОКУ
+            if (subtask.getEpicId() != 0) {
+                Epic epic = epics.get(subtask.getEpicId());
+                if (epic != null) {
+                    epic.removeSubtaskId(id);
+                    updateEpicStatus(epic.getId());
+                }
             }
         }
     }
