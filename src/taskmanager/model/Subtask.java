@@ -1,4 +1,4 @@
-package taskmanager;
+package taskmanager.model;
 
 public class Subtask extends Task {
     private int epicId;

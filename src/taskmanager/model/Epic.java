@@ -1,4 +1,4 @@
-package taskmanager;
+package taskmanager.model;
 
 import java.util.ArrayList;
 import java.util.List;

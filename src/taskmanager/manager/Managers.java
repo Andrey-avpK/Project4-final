@@ -1,4 +1,6 @@
-package taskmanager;
+package taskmanager.manager;
+
+import taskmanager.manager.HistoryManager;
 
 public class Managers {
 

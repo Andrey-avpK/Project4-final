@@ -1,4 +1,4 @@
-package taskmanager;
+package taskmanager.manager;
 
 import taskmanager.model.Epic;
 import taskmanager.model.Subtask;
