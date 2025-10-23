@@ -29,13 +29,8 @@ public class InMemoryHistoryManager implements HistoryManager {
         }
         int taskId = task.getId();
 
-        // Удаляем существующую задачу если есть
-        if (historyMap.containsKey(taskId)) {
-            removeNode(historyMap.get(taskId));
-            historyMap.remove(taskId);
-        }
+        remove(taskId);
 
-        // Добавляем в конец
         linkLast(task);
         historyMap.put(taskId, tail);
     }
@@ -45,7 +40,6 @@ public class InMemoryHistoryManager implements HistoryManager {
         Node node = historyMap.get(id);
         if (node != null) {
             removeNode(node);
-            historyMap.remove(id);
         }
     }
 
@@ -77,6 +71,7 @@ public class InMemoryHistoryManager implements HistoryManager {
     }
 
     private void removeNode(Node node) {
+        historyMap.remove(node.data.getId());
         if (node.prev != null) {
             node.prev.next = node.next;
         } else {
@@ -88,5 +83,7 @@ public class InMemoryHistoryManager implements HistoryManager {
         } else {
             tail = node.prev;
         }
+        node.next = null;
+        node.prev = null;
     }
 }
